@@ -118,15 +118,9 @@ spec:
         resources:
 {{ toYaml .Values.historical.resources | indent 12 }}
         livenessProbe:
-          initialDelaySeconds: {{ .Values.historical.livenessProbeInitialDelaySeconds }}
-          httpGet:
-            path: /status/health
-            port: {{ .Values.historical.port }}
+{{ include "druid.probe" (dict "port" .Values.historical.port "initialDelaySeconds" .Values.historical.livenessProbeInitialDelaySeconds "override" .Values.historical.livenessProbe) | indent 10 }}
         readinessProbe:
-          initialDelaySeconds: {{ .Values.historical.readinessProbeInitialDelaySeconds }}
-          httpGet:
-            path: /status/health
-            port: {{ .Values.historical.port }}
+{{ include "druid.probe" (dict "port" .Values.historical.port "initialDelaySeconds" .Values.historical.readinessProbeInitialDelaySeconds "override" .Values.historical.readinessProbe) | indent 10 }}
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy | quote }}
         ports:

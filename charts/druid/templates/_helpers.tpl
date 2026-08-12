@@ -164,3 +164,31 @@ Create the name of the router service account
     {{- default "default" .Values.router.serviceAccount.name }}
   {{- end }}
 {{- end }}
+
+{{/*
+Render a probe for a druid node type.
+
+Takes:
+  port                 container port to probe
+  initialDelaySeconds  default delay, so the legacy
+                       <kind>ProbeInitialDelaySeconds values keep working
+  override             optional probe map from values, merged last so any
+                       field (timeoutSeconds, failureThreshold, periodSeconds,
+                       or a different httpGet/exec/tcpSocket) can be set
+
+Usage:
+  livenessProbe:
+{{ include "druid.probe" (dict "port" .Values.broker.port "initialDelaySeconds" 60 "override" .Values.broker.livenessProbe) | indent 4 }}
+*/}}
+{{- define "druid.probe" -}}
+{{- $base := dict "httpGet" (dict "path" "/status/health" "port" .port) "initialDelaySeconds" .initialDelaySeconds -}}
+{{- $merged := mergeOverwrite $base (deepCopy (.override | default dict)) -}}
+{{/* drop keys explicitly nulled in values, e.g. httpGet: null when swapping in exec */}}
+{{- $probe := dict -}}
+{{- range $k, $v := $merged -}}
+{{- if not (kindIs "invalid" $v) -}}
+{{- $_ := set $probe $k $v -}}
+{{- end -}}
+{{- end -}}
+{{- toYaml $probe -}}
+{{- end -}}

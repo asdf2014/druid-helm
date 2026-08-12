@@ -82,15 +82,9 @@ spec:
               protocol: TCP
             {{- end }}
           livenessProbe:
-            initialDelaySeconds: 60
-            httpGet:
-              path: /status/health
-              port: {{ .Values.router.port }}
+{{ include "druid.probe" (dict "port" .Values.router.port "initialDelaySeconds" (.Values.router.livenessProbeInitialDelaySeconds | default 60) "override" .Values.router.livenessProbe) | indent 12 }}
           readinessProbe:
-            initialDelaySeconds: 60
-            httpGet:
-              path: /status/health
-              port: {{ .Values.router.port }}
+{{ include "druid.probe" (dict "port" .Values.router.port "initialDelaySeconds" (.Values.router.readinessProbeInitialDelaySeconds | default 60) "override" .Values.router.readinessProbe) | indent 12 }}
           resources:
 {{ toYaml .Values.router.resources | indent 12 }}
     {{- with .Values.router.nodeSelector }}
