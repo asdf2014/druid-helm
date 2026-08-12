@@ -82,15 +82,9 @@ spec:
               protocol: TCP
             {{- end }}
           livenessProbe:
-            initialDelaySeconds: 60
-            httpGet:
-              path: /status/health
-              port: {{ .Values.overlord.port }}
+{{ include "druid.probe" (dict "port" .Values.overlord.port "initialDelaySeconds" (.Values.overlord.livenessProbeInitialDelaySeconds | default 60) "override" .Values.overlord.livenessProbe) | indent 12 }}
           readinessProbe:
-            initialDelaySeconds: 60
-            httpGet:
-              path: /status/health
-              port: {{ .Values.overlord.port }}
+{{ include "druid.probe" (dict "port" .Values.overlord.port "initialDelaySeconds" (.Values.overlord.readinessProbeInitialDelaySeconds | default 60) "override" .Values.overlord.readinessProbe) | indent 12 }}
           resources:
 {{ toYaml .Values.overlord.resources | indent 12 }}
           volumeMounts:

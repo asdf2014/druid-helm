@@ -61,6 +61,11 @@ gCloudStorage:
   secretName: google-cloud-key
 
 broker:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If false, broker will not be installed
   ##
   enabled: true
@@ -121,6 +126,11 @@ broker:
   podAnnotations: {}
 
 coordinator:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If false, coordinator will not be installed
   ##
   enabled: true
@@ -177,6 +187,11 @@ coordinator:
   podAnnotations: {}
 
 overlord:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If true, the separate overlord will be installed
   ##
   enabled: true
@@ -224,6 +239,11 @@ overlord:
   podAnnotations: {}
 
 historical:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If false, historical will not be installed
   ##
   enabled: true
@@ -360,6 +380,11 @@ historical:
         
 
 middleManager:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If false, middleManager will not be installed
   ##
   enabled: true
@@ -455,6 +480,11 @@ middleManager:
     type: RollingUpdate
 
 router:
+  # Full probe overrides, merged over the chart defaults
+  # (path /status/health on the node's port). Any field may be set, e.g.
+  # timeoutSeconds or failureThreshold.
+  livenessProbe: {}
+  readinessProbe: {}
   ## If false, router will not be installed
   ##
   enabled: true
